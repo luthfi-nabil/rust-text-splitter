@@ -1,7 +1,9 @@
 
 mod lib;
+use std::env;
 fn main() {
-    let message = lib::ReadFile("src/transactions.txt".to_string());
+    let args: Vec<String> = env::args().collect();
+    let message = lib::ReadFile(args[0].to_string());
     let parts = message.split("==================");
     let mut count = 0;
     for part in parts {
